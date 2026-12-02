@@ -92,20 +92,6 @@ Recibe `nombre`, `email` y `telefono` como formulario (`application/x-www-form-u
 }
 ```
 
-## Seguridad
-
-- **Consultas preparadas** reales con PDO (`ATTR_EMULATE_PREPARES` desactivado): sin riesgo de SQL injection.
-- **Validación en el servidor**: el navegador no valida (`novalidate`); toda regla y todo mensaje vive en el backend.
-- **XSS**: el frontend inserta los datos del usuario con `.text()`, nunca como HTML. Además, la `Content-Security-Policy` solo permite scripts propios y de los CDN usados.
-- **Subresource Integrity** en Bootstrap y jQuery: si el CDN sirviera un archivo alterado, el navegador no lo ejecuta.
-- **Cabeceras** en todas las respuestas: `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y `Strict-Transport-Security`.
-- **Versiones ocultas**: Apache y PHP no informan su versión y `TRACE` está desactivado.
-- **Código fuera de la web**: la raíz pública es `public/`; `src/`, `tests/` y `database/` no se pueden pedir desde el navegador.
-- **Credenciales en variables de entorno**, nunca en el repositorio.
-- **Errores internos ocultos** al usuario (`display_errors` desactivado) y registrados en el log.
-
-No hay token CSRF porque la app no tiene sesiones ni usuarios autenticados que un atacante pueda aprovechar.
-
 ## Ejecutar en local
 
 Requiere Docker.
