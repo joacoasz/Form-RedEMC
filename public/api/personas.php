@@ -6,7 +6,9 @@ require __DIR__ . '/../../src/bootstrap.php';
 
 try {
     $repository = new PersonaRepository(Database::connection());
-    $controller = new PersonasController($repository, new PersonaValidator($repository));
+    $controller = new PersonasController(
+        new PersonaService($repository, new PersonaValidator($repository))
+    );
 
     $response = match ($_SERVER['REQUEST_METHOD']) {
         'GET'   => $controller->index($_GET),

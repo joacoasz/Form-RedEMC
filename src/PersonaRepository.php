@@ -23,13 +23,22 @@ final class PersonaRepository implements PersonaExistenceChecker
 
     /**
      * @return array<string, mixed> La persona creada, incluida su fecha de creación.
+     * @throws DuplicatePersonaException Si el email o el teléfono ya existen.
      */
     public function create(string $nombre, string $email, ?string $telefono): array
     {
         $statement = $this->db->prepare(
             'INSERT INTO personas (nombre, email, telefono) VALUES (?, ?, ?)'
         );
-        $statement->execute([$nombre, $email, $telefono]);
+
+        try {
+            $statement->execute([$nombre, $email, $telefono]);
+        } catch (PDOException $exception) {
+            if (($exception->errorInfo[1] ?? null) === self::MYSQL_DUPLICATE_KEY) {
+                throw new DuplicatePersonaException('La persona ya está registrada.', 0, $exception);
+            }
+            throw $exception;
+        }
 
         return $this->findById((int) $this->db->lastInsertId());
     }
@@ -63,11 +72,6 @@ final class PersonaRepository implements PersonaExistenceChecker
     public function count(): int
     {
         return (int) $this->db->query('SELECT COUNT(*) FROM personas')->fetchColumn();
-    }
-
-    public static function isDuplicateKey(PDOException $exception): bool
-    {
-        return ($exception->errorInfo[1] ?? null) === self::MYSQL_DUPLICATE_KEY;
     }
 
     private function exists(string $sql, string $value): bool

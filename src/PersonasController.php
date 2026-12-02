@@ -4,12 +4,8 @@ declare(strict_types=1);
 
 final class PersonasController
 {
-    private const PER_PAGE = 8;
-
-    public function __construct(
-        private readonly PersonaRepository $repository,
-        private readonly PersonaValidator $validator,
-    ) {
+    public function __construct(private readonly PersonaService $service)
+    {
     }
 
     /**
@@ -22,17 +18,7 @@ final class PersonasController
             return new JsonResponse(422, ['message' => 'El número de página no es válido.']);
         }
 
-        $total = $this->repository->count();
-
-        return new JsonResponse(200, [
-            'data' => $this->repository->paginate($page, self::PER_PAGE),
-            'meta' => [
-                'page'        => $page,
-                'per_page'    => self::PER_PAGE,
-                'total'       => $total,
-                'total_pages' => max(1, (int) ceil($total / self::PER_PAGE)),
-            ],
-        ]);
+        return new JsonResponse(200, $this->service->paginate($page));
     }
 
     /**
@@ -40,37 +26,18 @@ final class PersonasController
      */
     public function store(array $input): JsonResponse
     {
-        $result = $this->validator->validate($input);
-        if (!$result->isValid()) {
-            return $this->validationError($result);
-        }
-
         try {
-            $persona = $this->repository->create(
-                $result->data['nombre'],
-                $result->data['email'],
-                $result->data['telefono']
-            );
-        } catch (PDOException $exception) {
-            if (!PersonaRepository::isDuplicateKey($exception)) {
-                throw $exception;
-            }
-            // Otra petición registró el mismo dato entre la validación y el INSERT:
-            // al revalidar, el validador encuentra el duplicado y arma el mensaje.
-            return $this->validationError($this->validator->validate($input));
+            $persona = $this->service->register($input);
+        } catch (ValidationException $exception) {
+            return new JsonResponse(422, [
+                'message' => 'Revisá los datos ingresados.',
+                'errors'  => $exception->errors,
+            ]);
         }
 
         return new JsonResponse(201, [
             'message' => 'Persona registrada correctamente.',
             'data'    => $persona,
-        ]);
-    }
-
-    private function validationError(ValidationResult $result): JsonResponse
-    {
-        return new JsonResponse(422, [
-            'message' => 'Revisá los datos ingresados.',
-            'errors'  => $result->errors,
         ]);
     }
 }
