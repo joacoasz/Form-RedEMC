@@ -2,7 +2,12 @@ FROM php:8.3-apache
 
 # Extensión para conectarse a MySQL con PDO.
 RUN docker-php-ext-install pdo_mysql \
-    && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+    && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && echo "expose_php = Off" > "$PHP_INI_DIR/conf.d/security.ini"
+
+# Oculta versiones y agrega cabeceras de seguridad a todas las respuestas.
+COPY docker/apache/security.conf /etc/apache2/conf-available/zz-security.conf
+RUN a2enmod headers && a2enconf zz-security
 
 # Solo public/ queda expuesto por la web; src/ y database/ quedan fuera del alcance del navegador.
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public

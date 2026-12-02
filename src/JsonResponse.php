@@ -19,7 +19,6 @@ final readonly class JsonResponse
     {
         http_response_code($this->status);
         header('Content-Type: application/json; charset=utf-8');
-        header('X-Content-Type-Options: nosniff');
 
         foreach ($this->headers as $name => $value) {
             header("{$name}: {$value}");
