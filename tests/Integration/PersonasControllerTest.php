@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Http\PersonasController;
+use App\Persona\PersonaService;
+use App\Persona\PersonaValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class PersonasControllerTest extends DatabaseTestCase

@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Persona\PersonaExistenceChecker;
+use App\Persona\PersonaRepository;
+use App\Persona\PersonaService;
+use App\Persona\PersonaValidator;
+use App\Validation\ValidationException;
+
 final class PersonaServiceTest extends DatabaseTestCase
 {
     /**

@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Persona\PersonaExistenceChecker;
+
 final class InMemoryExistenceChecker implements PersonaExistenceChecker
 {
     /**

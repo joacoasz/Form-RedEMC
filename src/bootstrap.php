@@ -10,9 +10,14 @@ date_default_timezone_set('America/Montevideo');
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 
-// Autoload simple: la clase Foo vive en src/Foo.php.
+// Autoload PSR-4: la clase App\Persona\PersonaService vive en src/Persona/PersonaService.php.
 spl_autoload_register(static function (string $class): void {
-    $file = __DIR__ . '/' . $class . '.php';
+    $prefix = 'App\\';
+    if (!str_starts_with($class, $prefix)) {
+        return;
+    }
+
+    $file = __DIR__ . '/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
     if (is_file($file)) {
         require $file;
     }

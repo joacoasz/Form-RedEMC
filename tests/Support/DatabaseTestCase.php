@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Database\Database;
+use App\Persona\PersonaRepository;
 use PHPUnit\Framework\TestCase;
 
 /**

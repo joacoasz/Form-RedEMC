@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Persona\DuplicatePersonaException;
+
 final class PersonaRepositoryTest extends DatabaseTestCase
 {
     public function test_create_devuelve_la_persona_con_id_y_fecha(): void

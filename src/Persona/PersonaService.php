@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace App\Persona;
+
+use App\Validation\ValidationException;
+
 final class PersonaService
 {
     private const PER_PAGE = 8;

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Persona\PersonaValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

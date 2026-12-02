@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace App\Persona;
+
+use App\Validation\ValidationResult;
+
 final class PersonaValidator
 {
     private const NOMBRE_MAX = 100;

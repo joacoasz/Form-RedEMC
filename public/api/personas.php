@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Database\Database;
+use App\Http\JsonResponse;
+use App\Http\PersonasController;
+use App\Persona\PersonaRepository;
+use App\Persona\PersonaService;
+use App\Persona\PersonaValidator;
+
 require __DIR__ . '/../../src/bootstrap.php';
 
 try {

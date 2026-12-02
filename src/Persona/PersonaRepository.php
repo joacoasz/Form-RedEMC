@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+namespace App\Persona;
+
+use PDO;
+use PDOException;
+
 final class PersonaRepository implements PersonaExistenceChecker
 {
     private const MYSQL_DUPLICATE_KEY = 1062;

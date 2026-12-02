@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+namespace App\Database;
+
+use PDO;
+use RuntimeException;
+
 /**
  * Conexión PDO única a MySQL.
  *

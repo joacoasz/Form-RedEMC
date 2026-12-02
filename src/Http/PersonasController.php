@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+namespace App\Http;
+
+use App\Persona\PersonaService;
+use App\Validation\ValidationException;
+
 final class PersonasController
 {
     public function __construct(private readonly PersonaService $service)
