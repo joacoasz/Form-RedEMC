@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-final class PersonaRepository
+final class PersonaRepository implements PersonaExistenceChecker
 {
     private const MYSQL_DUPLICATE_KEY = 1062;
     private const COLUMNS = 'id, nombre, email, telefono, fecha_creacion';

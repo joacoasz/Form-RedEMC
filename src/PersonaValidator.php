@@ -11,7 +11,7 @@ final class PersonaValidator
     private const EMAIL_REGEX = '/^[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/';
     private const TELEFONO_REGEX = '/^09[0-9]{7}$/';
 
-    public function __construct(private readonly PersonaRepository $repository)
+    public function __construct(private readonly PersonaExistenceChecker $existenceChecker)
     {
     }
 
@@ -63,7 +63,7 @@ final class PersonaValidator
         if (strlen($email) > self::EMAIL_MAX || preg_match(self::EMAIL_REGEX, $email) !== 1) {
             return 'Ingresá un email válido, por ejemplo nombre@dominio.com.';
         }
-        if ($this->repository->emailExists($email)) {
+        if ($this->existenceChecker->emailExists($email)) {
             return 'Este email ya está registrado.';
         }
 
@@ -78,7 +78,7 @@ final class PersonaValidator
         if (preg_match(self::TELEFONO_REGEX, $telefono) !== 1) {
             return $this->telefonoFormatError($telefono);
         }
-        if ($this->repository->telefonoExists($telefono)) {
+        if ($this->existenceChecker->telefonoExists($telefono)) {
             return 'Este teléfono ya está registrado.';
         }
 
