@@ -48,8 +48,11 @@ Navegador (jQuery)  ──Ajax──▶  public/api/personas.php
 │   ├── Validation/          # Resultado y excepción de validación, reutilizables
 │   └── Database/            # Conexión PDO
 ├── tests/                   # PHPUnit: unitarios (sin base) e integración (MySQL)
+├── bin/migrate.php          # Crea la tabla si no existe (corre al arrancar el contenedor)
 ├── database/schema.sql      # Estructura de la tabla
-├── docker/apache/           # Configuración de seguridad de Apache
+├── docker/
+│   ├── start.sh             # Arranque: migración y después Apache
+│   └── apache/              # Configuración de seguridad de Apache
 ├── Dockerfile               # Imagen PHP + Apache (la misma que usa Railway)
 └── docker-compose.yml       # Entorno local: app, MySQL, tests y Composer
 ```
@@ -100,7 +103,7 @@ Requiere Docker.
 docker compose up -d --build
 ```
 
-La app queda en http://localhost:8080. La tabla se crea sola la primera vez que arranca MySQL.
+La app queda en http://localhost:8080. La tabla se crea sola al arrancar (ver [Creación automática de la tabla](#creación-automática-de-la-tabla)).
 
 ## Tests
 
@@ -123,7 +126,31 @@ Los tests de integración usan una base aparte (`redemc_test`) que crean y vací
 
 ## Deploy en Railway
 
-_Pendiente._
+App publicada: **https://form-redemc-production.up.railway.app**
+
+La app y la base MySQL son dos servicios del mismo proyecto de Railway. Railway construye la imagen a partir del `Dockerfile` del repositorio, la misma que se usa en local.
+
+1. **Crear el proyecto desde el repositorio:** *New Project → Deploy from GitHub repo → Form-RedEMC*. Railway detecta el `Dockerfile` y despliega solo en cada push a `main`.
+2. **Agregar la base:** en el mismo proyecto, *+ Add → Database → MySQL*.
+3. **Conectar la app con la base:** en el servicio de la app, pestaña *Variables* → *Raw Editor*:
+   ```
+   MYSQLHOST=${{MySQL.MYSQLHOST}}
+   MYSQLPORT=${{MySQL.MYSQLPORT}}
+   MYSQLUSER=${{MySQL.MYSQLUSER}}
+   MYSQLPASSWORD=${{MySQL.MYSQLPASSWORD}}
+   MYSQLDATABASE=${{MySQL.MYSQLDATABASE}}
+   PORT=8080
+   ```
+   Las variables `${{MySQL.…}}` son referencias: Railway las completa con los datos del servicio MySQL, así las credenciales nunca se copian a mano ni quedan en el repositorio. La conexión viaja por la red privada del proyecto. `PORT` es el puerto en el que escucha Apache dentro del contenedor.
+4. **Publicar la app:** *Settings → Networking → Generate Domain*, con el puerto `8080`.
+
+No hace falta ningún paso manual sobre la base: la tabla se crea en el primer arranque.
+
+### Creación automática de la tabla
+
+Al arrancar, el contenedor ejecuta `docker/start.sh`, que corre `bin/migrate.php` y después levanta Apache. La migración aplica `database/schema.sql`, que usa `CREATE TABLE IF NOT EXISTS`, así que en los arranques siguientes no modifica nada ni toca los datos.
+
+Si la base todavía no acepta conexiones (por ejemplo, durante el primer deploy), la migración reintenta cada 2 segundos hasta 30 veces. Si aun así falla, el contenedor termina con error y Railway lo reinicia.
 
 ## Posibles mejoras
 

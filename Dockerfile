@@ -20,3 +20,5 @@ RUN sed -ri -e 's/^Listen 80$/Listen ${PORT}/' /etc/apache2/ports.conf \
     && sed -ri -e 's/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/' /etc/apache2/sites-available/000-default.conf
 
 COPY . /var/www/html/
+
+CMD ["sh", "/var/www/html/docker/start.sh"]
