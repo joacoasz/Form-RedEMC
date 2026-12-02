@@ -7,3 +7,9 @@ README.md
 PROCESO_IA.md
 .env
 .DS_Store
+vendor
+tests
+composer.json
+composer.lock
+phpunit.xml
+.phpunit.cache

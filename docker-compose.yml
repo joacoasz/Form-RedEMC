@@ -34,5 +34,31 @@ services:
       interval: 5s
       retries: 20
 
+  # Corre la suite de PHPUnit: docker compose run --rm tests
+  # Usa root y una base aparte (redemc_test) para crearla y vaciarla sin tocar los datos de desarrollo.
+  tests:
+    build: .
+    profiles: ["tools"]
+    working_dir: /var/www/html
+    entrypoint: ["vendor/bin/phpunit"]
+    environment:
+      MYSQLHOST: db
+      MYSQLPORT: 3306
+      MYSQLDATABASE: redemc_test
+      MYSQLUSER: root
+      MYSQLPASSWORD: root
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Composer sin instalarlo localmente: docker compose run --rm composer install
+  composer:
+    image: composer:2
+    profiles: ["tools"]
+    volumes:
+      - .:/app
+
 volumes:
   db_data:
