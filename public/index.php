@@ -30,7 +30,7 @@ require __DIR__ . '/../src/bootstrap.php';
             </button>
             <button type="button" class="view-tab" role="tab" id="tab-listado"
                     aria-controls="panel-listado" aria-selected="false" data-view="listado">
-                Listado <span class="view-tab__badge" id="tab-total">0</span>
+                Listado
             </button>
         </div>
 

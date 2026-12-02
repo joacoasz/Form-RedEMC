@@ -12,7 +12,6 @@ $(function () {
     const $formAlert = $('#form-alert');
     const $list = $('#persona-list');
     const $listTotal = $('#list-total');
-    const $tabTotal = $('#tab-total');
     const $pager = $('#pager');
     const $pagerPrev = $('#pager-prev');
     const $pagerNext = $('#pager-next');
@@ -169,7 +168,6 @@ $(function () {
     function renderMeta(meta) {
         const label = meta.total === 1 ? '1 registro' : meta.total + ' registros';
         $listTotal.text(label);
-        $tabTotal.text(meta.total);
 
         $pager.prop('hidden', meta.total_pages <= 1);
         $pagerStatus.text('Página ' + meta.page + ' de ' + meta.total_pages);
