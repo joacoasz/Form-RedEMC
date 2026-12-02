@@ -152,6 +152,12 @@ Al arrancar, el contenedor ejecuta `docker/start.sh`, que corre `bin/migrate.php
 
 Si la base todavía no acepta conexiones (por ejemplo, durante el primer deploy), la migración reintenta cada 2 segundos hasta 30 veces. Si aun así falla, el contenedor termina con error y Railway lo reinicia.
 
+En los logs del deploy (*Deployments → View logs*) se ve `Migración: esquema aplicado.` antes del arranque de Apache.
+
+### Verificación
+
+Desde el link público se probó el flujo completo: un registro válido se guarda en la base de Railway y aparece primero en el listado; los datos inválidos y duplicados devuelven sus mensajes de error. Se revisó en Chrome, en Safari y en un celular. También se comprobó que las cabeceras de seguridad llegan por https y que `src/` y `database/` no son accesibles desde la web.
+
 ## Posibles mejoras
 
 - **Protección contra spam**: límite de envíos por IP o captcha.
